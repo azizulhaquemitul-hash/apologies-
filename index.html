@@ -3,124 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>আমার প্রিয়তমার জন্য — একটি চিঠি ও আমন্ত্রণ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+  <title>আমাদের বিশেষ মুহূর্ত</title>
   <style>
-    :root {
-      --cream: #FAF6F1;
-      --parchment: #F4EDE4;
-      --roseDeep: #9E5A5A;
-      --ink: #3B2F2F;
-    }
     body {
-      margin: 0;
-      padding: 0;
       font-family: 'Hind Siliguri', sans-serif;
-      background-color: var(--cream);
-      color: var(--ink);
-      min-height: 100vh;
+      background-color: #FAF6F1;
       display: flex;
       justify-content: center;
       align-items: center;
+      min-height: 100vh;
+      margin: 0;
     }
-    .wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 400px;
-      padding: 20px;
-      text-align: center;
-    }
-    .envelope-box {
-      background: #EFE6DA;
-      border: 2px solid #D4C4B0;
-      border-radius: 12px;
-      padding: 40px 20px;
-      position: relative;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-      margin-bottom: 25px;
-    }
-    .heart-icon {
-      font-size: 3rem;
-      color: var(--roseDeep);
-      margin-bottom: 15px;
-    }
-    .btn {
-      background-color: var(--roseDeep);
-      color: #fff;
-      border: none;
-      padding: 12px 30px;
-      font-size: 1.1rem;
-      border-radius: 999px;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.3s;
-    }
-    .btn:hover {
-      background-color: #824747;
-    }
-    .letter {
-      display: none;
+    .card {
       background: #fff;
-      border: 1px solid #E4DCD3;
-      border-radius: 8px;
       padding: 30px;
-      text-align: left;
-      line-height: 1.8;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      transition: all 0.5s ease;
     }
-    .letter h1 {
-      font-family: 'Noto Serif Bengali', serif;
-      color: var(--roseDeep);
-      border-bottom: 1px solid #ECE7E1;
-      padding-bottom: 10px;
+    .animate-open {
+      animation: openAnimation 1s forwards;
+    }
+    @keyframes openAnimation {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    h1 { color: #9E5A5A; }
+    .btn {
+      background-color: #9E5A5A;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
     }
   </style>
 </head>
 <body>
 
-<div class="wrapper">
-  <!-- শুরুর খাম বা আমন্ত্রণ অংশ -->
-  <div id="envelope-section">
-    <p>একটি বিশেষ বার্তা</p>
-    <div class="envelope-box">
-      <div class="heart-icon">❤️</div>
-      <h2>আমার প্রিয়তমার জন্য…</h2>
-      <p>মন থেকে একটি কথা বলার আছে।</p>
-    </div>
-    <button class="btn" id="openBtn">চিঠিটি খুলে দ্যাখো</button>
+<div id="app" class="card">
+  <div id="front">
+    <h1>একটি বিশেষ আমন্ত্রণ</h1>
+    <p>তোমার জন্য একটি গোপন বার্তা অপেক্ষা করছে।</p>
+    <button class="btn" onclick="openLetter()">খুলে দ্যাখো</button>
   </div>
 
-  <!-- চিঠির মূল অংশ -->
-  <div id="letter-section" class="letter">
+  <div id="back" style="display:none;">
     <h1>প্রিয়তমা,</h1>
-    <p>
-      আমি জানি, আমার কথায় বা আচরণে তুমি কষ্ট পেয়েছ। মন থেকে সত্যিই বলছি, তোমাকে কষ্ট দেওয়ার কোনো ইচ্ছা আমার কখনোই ছিল না। তোমার মুখের হাসিটা আমার কাছে পৃথিবীর সবচেয়ে সুন্দর জিনিস, আর সেই হাসিটা ম্লান হলে আমারও ভীষণ খারাপ লাগে।
-    </p>
-    <p>
-      আমার ভুলের জন্য আমি মন থেকে ক্ষমা চাইছি। আমাকে আর একটাবারের মতো ক্ষমা করে দেবে?
-    </p>
-    <p style="margin-top: 20px; text-align: right; font-weight: 600;">
-      — তোমার ভালোবাসার মানুষটি
-    </p>
-    <button class="btn" id="closeBtn" style="margin-top: 20px;">বন্ধ করো</button>
+    <p>এই বিশেষ মুহূর্তটি আমি তোমার সাথে ভাগ করে নিতে চাই।</p>
+    <p><strong>সময়:</strong> আগামীকাল,সকাল ৯টা</p>
+    <p><strong>স্থান:</strong> আমাদের প্রিয় হাঁটার জায়গায়</p>
+    <button class="btn" onclick="closeLetter()">বন্ধ করো</button>
   </div>
 </div>
 
 <script>
-  const openBtn = document.getElementById('openBtn');
-  const closeBtn = document.getElementById('closeBtn');
-  const envelopeSection = document.getElementById('envelope-section');
-  const letterSection = document.getElementById('letter-section');
+  function openLetter() {
+    document.getElementById('front').style.display = 'none';
+    const back = document.getElementById('back');
+    back.style.display = 'block';
+    back.classList.add('animate-open');
+  }
 
-  openBtn.addEventListener('click', function() {
-    envelopeSection.style.display = 'none';
-    letterSection.style.display = 'block';
-  });
-
-  closeBtn.addEventListener('click', function() {
-    letterSection.style.display = 'none';
-    envelopeSection.style.display = 'block';
-  });
+  function closeLetter() {
+    document.getElementById('back').style.display = 'none';
+    document.getElementById('front').style.display = 'block';
+  }
 </script>
 
 </body>
