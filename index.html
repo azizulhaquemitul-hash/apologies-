@@ -1,443 +1,127 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>আমার প্রিয়তমার জন্য — একটি চিঠি ও আমন্ত্রণ</title>
-
-  <!-- Open Graph / Social Share Preview -->
-  <meta property="og:title" content="আমার প্রিয়তমার জন্য — একটি চিঠি ও আমন্ত্রণ" />
-  <meta property="og:description" content="মন থেকে একটি ক্ষমা চাওয়ার চিঠি এবং সকালের পার্কে হাঁটার আমন্ত্রণ।" />
-  <meta property="og:type" content="website" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF6F1',
-            parchment: '#F4EDE4',
-            roseDust: '#C98A8A',
-            roseDeep: '#9E5A5A',
-            sage: '#7A8F7D',
-            sageLight: '#DCE4DD',
-            goldMuted: '#B89B6A',
-            ink: '#3B2F2F',
-          },
-          fontFamily: {
-            serifBn: ['"Noto Serif Bengali"', 'serif'],
-            sansBn: ['"Hind Siliguri"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
+    :root {
+      --cream: #FAF6F1;
+      --parchment: #F4EDE4;
+      --roseDeep: #9E5A5A;
+      --ink: #3B2F2F;
+    }
     body {
+      margin: 0;
+      padding: 0;
       font-family: 'Hind Siliguri', sans-serif;
-      background-color: #FAF6F1;
-      color: #3B2F2F;
-      overflow-x: hidden;
+      background-color: var(--cream);
+      color: var(--ink);
       min-height: 100vh;
-      background-image:
-        radial-gradient(circle at 15% 20%, rgba(201, 138, 138, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(122, 143, 125, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(184, 155, 106, 0.08), transparent 60%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
-    .font-serif-bn { font-family: 'Noto Serif Bengali', serif; }
-    .paper-card {
-      background-color: #FFFDF9;
-      background-image:
-        linear-gradient(rgba(184, 155, 106, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(184, 155, 106, 0.04) 1px, transparent 1px);
-      background-size: 28px 28px;
-      box-shadow: 0 20px 50px -15px rgba(59, 47, 47, 0.12), 0 4px 12px rgba(184, 155, 106, 0.08);
-    }
-    .envelope-scene { perspective: 1200px; }
-    .envelope-wrapper {
+    .wrapper {
       position: relative;
-      width: min(90vw, 340px);
-      height: 230px;
-      margin: 0 auto;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      text-align: center;
     }
-    .envelope-back {
-      position: absolute; inset: 0;
-      background: linear-gradient(145deg, #EADFD1, #DFD1BF);
-      border-radius: 14px;
-      box-shadow: 0 24px 60px rgba(59, 47, 47, 0.18);
-      border: 1px solid rgba(184, 155, 106, 0.35);
-      overflow: hidden;
+    .envelope-box {
+      background: #EFE6DA;
+      border: 2px solid #D4C4B0;
+      border-radius: 12px;
+      padding: 40px 20px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      margin-bottom: 25px;
     }
-    .envelope-letter-preview {
-      position: absolute; left: 8%; right: 8%; bottom: 14px; height: 78%;
-      background: #FFFDF9; border-radius: 10px;
-      border: 1px solid rgba(184, 155, 106, 0.35);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 16px; text-align: center;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
-      z-index: 2;
+    .heart-icon {
+      font-size: 3rem;
+      color: var(--roseDeep);
+      margin-bottom: 15px;
     }
-    .envelope-pocket-left {
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, #F0E7DB 50%, transparent 50.5%);
-      border-radius: 14px; z-index: 3; pointer-events: none;
-      clip-path: polygon(0 0, 52% 54%, 0 100%);
+    .btn {
+      background-color: var(--roseDeep);
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.3s;
     }
-    .envelope-pocket-right {
-      position: absolute; inset: 0;
-      background: linear-gradient(225deg, #E8DCCD 50%, transparent 50.5%);
-      border-radius: 14px; z-index: 3; pointer-events: none;
-      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    .btn:hover {
+      background-color: #824747;
     }
-    .envelope-pocket-bottom {
-      position: absolute; inset: 0;
-      background: linear-gradient(0deg, #E4D6C4, #EFE6DA);
-      border-radius: 14px; z-index: 4; pointer-events: none;
-      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-      border-top: 1px solid rgba(184, 155, 106, 0.25);
+    .letter {
+      display: none;
+      background: #fff;
+      border: 1px solid #E4DCD3;
+      border-radius: 8px;
+      padding: 30px;
+      text-align: left;
+      line-height: 1.8;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
     }
-    .envelope-flap {
-      position: absolute; top: 0; left: 0; right: 0; height: 58%;
-      background: linear-gradient(180deg, #EFE5D8, #E2D3C0);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 5; border-radius: 14px 14px 0 0;
+    .letter h1 {
+      font-family: 'Noto Serif Bengali', serif;
+      color: var(--roseDeep);
+      border-bottom: 1px solid #ECE7E1;
+      padding-bottom: 10px;
     }
-    .wax-seal {
-      position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%);
-      width: 62px; height: 62px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #B86565, #8C4141 72%, #6E2F2F);
-      box-shadow: 0 8px 18px rgba(110, 47, 47, 0.42), inset 0 2px 4px rgba(255, 255, 255, 0.25);
-      z-index: 6; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: transform 0.45s ease, opacity 0.4s ease;
-      border: 2px dashed rgba(255, 232, 224, 0.35);
-    }
-    .envelope-wrapper.opened .envelope-flap { transform: rotateX(180deg); z-index: 1; }
-    .envelope-wrapper.opened .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.6); pointer-events: none; }
-    .envelope-wrapper.opened .envelope-letter-preview { transform: translateY(-75px); }
-
-    .petal {
-      position: fixed; top: -40px; pointer-events: none; z-index: 1; opacity: 0.65;
-      animation: fall linear infinite;
-    }
-    @keyframes fall {
-      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.7; }
-      90% { opacity: 0.6; }
-      100% { transform: translateY(108vh) translateX(40px) rotate(360deg); opacity: 0; }
-    }
-    .confetti-piece {
-      position: fixed; pointer-events: none; z-index: 100;
-      animation: burst 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes burst {
-      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot)); opacity: 0; }
-    }
-    .reveal {
-      opacity: 0; transform: translateY(26px);
-      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    #envelope-screen { transition: opacity 0.9s ease, visibility 0.9s ease; }
-    #envelope-screen.hidden-screen { opacity: 0; visibility: hidden; pointer-events: none; }
-    #main-card { opacity: 0; transition: opacity 1s ease; }
-    #main-card.shown { opacity: 1; }
   </style>
 </head>
-<body class="antialiased selection:bg-roseDust/25 selection:text-ink">
-  <div id="petals-container" aria-hidden="true"></div>
+<body>
 
-  <!-- Envelope Screen -->
-  <section id="envelope-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-5 py-10 bg-cream/95 backdrop-blur-sm">
-    <p class="text-sm text-roseDeep/90 font-medium mb-2">একটি বিশেষ বার্তা</p>
-    <h1 class="font-serif-bn text-2xl sm:text-3xl font-semibold text-ink text-center mb-8">
-      <span id="env-salutation">আমার প্রিয়তমার জন্য...</span>
-    </h1>
-
-    <div class="envelope-scene mb-10">
-      <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="চিঠিটি খুলে দেখো">
-        <div class="envelope-back"></div>
-        <div class="envelope-letter-preview">
-          <span class="text-xs text-goldMuted mb-1">মন থেকে লেখা</span>
-          <p class="font-serif-bn text-base font-semibold text-ink">আমার ছোট্ট একটি ভুল...</p>
-          <span class="mt-2 inline-block w-10 h-[1px] bg-roseDust/60"></span>
-        </div>
-        <div class="envelope-pocket-left"></div>
-        <div class="envelope-pocket-right"></div>
-        <div class="envelope-pocket-bottom"></div>
-        <div class="envelope-flap"></div>
-        <div id="wax-seal" class="wax-seal" title="সীলমোহরে ট্যাপ করো">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#FAF0EA">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </div>
-      </div>
+<div class="wrapper">
+  <!-- শুরুর খাম বা আমন্ত্রণ অংশ -->
+  <div id="envelope-section">
+    <p>একটি বিশেষ বার্তা</p>
+    <div class="envelope-box">
+      <div class="heart-icon">❤️</div>
+      <h2>আমার প্রিয়তমার জন্য…</h2>
+      <p>মন থেকে একটি কথা বলার আছে।</p>
     </div>
-
-    <button id="open-btn" type="button" class="px-8 py-3.5 rounded-full bg-roseDeep hover:bg-[#8A4A4A] active:scale-95 text-cream font-medium text-base sm:text-lg transition-all">
-      চিঠিটি খুলে দেখো
-    </button>
-  </section>
-
-  <!-- Main Card -->
-  <main id="main-card" class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-12 pb-28 hidden">
-    <header class="text-center mb-12 reveal visible">
-      <p class="inline-block px-4 py-1 rounded-full bg-sageLight/70 text-sage text-xs sm:text-sm font-medium mb-4 border border-sage/20">
-        মন থেকে একটি আন্তরিক চিঠি
-      </p>
-      <h1 class="font-serif-bn text-3xl sm:text-4xl font-bold text-ink leading-tight mb-3">
-        আমার ছোট্ট একটি ভুল...
-      </h1>
-      <p class="text-base sm:text-lg text-ink/75 max-w-md mx-auto">
-        মন থেকে একটি চিঠি এবং একটি সুন্দর সকালের আমন্ত্রণ
-      </p>
-    </header>
-
-    <!-- Letter -->
-    <section class="paper-card rounded-3xl p-6 sm:p-10 mb-10 border border-goldMuted/30 relative reveal">
-      <div class="max-w-lg mx-auto">
-        <!-- 2D Couple Doll -->
-        <div class="mb-7 flex justify-center">
-          <div class="p-2 rounded-2xl bg-white/85 border border-goldMuted/30 shadow-sm">
-            <img id="couple-doll-img" src="couple-doll.jpg" alt="আমাদের দুজনের ২ডি পুতুল" class="w-56 sm:w-64 h-auto rounded-xl object-cover block" />
-            <div id="couple-doll-fallback" class="hidden w-56 sm:w-64 py-8 px-4 rounded-xl bg-parchment/70 text-center text-xs text-ink/65">
-              এডিট করো বাটন থেকে তোমাদের ২ডি পুতুলের ছবি আপলোড করো
-            </div>
-          </div>
-        </div>
-
-        <p class="font-serif-bn text-xl sm:text-2xl font-semibold text-roseDeep mb-5">
-          <span id="letter-nickname">প্রিয়তমা</span>,
-        </p>
-
-        <div class="font-serif-bn text-base sm:text-[1.08rem] leading-[2.05] text-ink/90 space-y-5">
-          <p>
-            আমি জানি, আমার কথায় বা আচরণে তুমি কষ্ট পেয়েছ। মন থেকে সত্যিই বলছি, তোমাকে কষ্ট দেওয়ার কোনো ইচ্ছা আমার কখনোই ছিল না। তোমার মুখের হাসিটা আমার কাছে পৃথিবীর সবচেয়ে সুন্দর জিনিস, আর সেই হাসিটা ম্লান হলে আমারও ভীষণ খারাপ লাগে।
-          </p>
-          <p>
-            আমার ভুলের জন্য আমি মন থেকে ক্ষমা চাইছি। আমাকে আর একটাবারের মতো ক্ষমা করে দেবে?
-          </p>
-        </div>
-
-        <div class="mt-8 pt-6 border-t border-goldMuted/25 flex items-center justify-between">
-          <span class="text-xs sm:text-sm text-ink/55">অনেক ভালোবাসাসহ</span>
-          <span class="font-serif-bn text-lg font-medium text-roseDeep">তোমারই মানুষটি ❤️</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Invitation -->
-    <section class="rounded-3xl p-6 sm:p-10 mb-10 bg-gradient-to-br from-[#EEF2EE] via-[#FAF6F1] to-[#F6EBEB] border border-sage/25 reveal">
-      <div class="text-center mb-7">
-        <h2 class="font-serif-bn text-2xl sm:text-3xl font-bold text-ink mb-3">চলো, একটু হাঁটতে যাই?</h2>
-        <p class="text-sm sm:text-base text-ink/80 max-w-md mx-auto">
-          সব অভিমান ভুলে, সকালের নরম রোদে তোমার হাত ধরে একটু হাঁটতে চাই। শুধু তুমি, আমি, আর মন খুলে কিছু কথা।
-        </p>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div class="bg-white/85 rounded-2xl p-4 border border-goldMuted/25 text-center">
-          <p class="text-xs text-ink/50 mb-0.5">স্থান</p>
-          <p id="detail-location" class="font-serif-bn text-sm font-semibold text-ink">রমনা পার্ক</p>
-        </div>
-        <div class="bg-white/85 rounded-2xl p-4 border border-goldMuted/25 text-center">
-          <p class="text-xs text-ink/50 mb-0.5">সময়</p>
-          <p id="detail-time" class="font-serif-bn text-sm font-semibold text-ink">সকাল ৮:০০ টা</p>
-        </div>
-        <div class="bg-white/85 rounded-2xl p-4 border border-goldMuted/25 text-center">
-          <p class="text-xs text-ink/50 mb-0.5">তারিখ</p>
-          <p id="detail-date" class="font-serif-bn text-sm font-semibold text-ink">আগামীকাল</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- RSVP -->
-    <section class="paper-card rounded-3xl p-6 sm:p-10 text-center border border-roseDust/25 reveal">
-      <h3 class="font-serif-bn text-xl sm:text-2xl font-semibold text-ink mb-6">
-        কি বলো, আমাকে ক্ষমা করে সকালে যাবে তো?
-      </h3>
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-md mx-auto">
-        <button id="btn-yes" type="button" class="flex-1 px-6 py-3.5 rounded-full bg-roseDeep hover:bg-[#8A4A4A] text-cream font-medium">
-          হ্যাঁ, ক্ষমা করলাম এবং যাব
-        </button>
-        <button id="btn-think" type="button" class="px-6 py-3.5 rounded-full bg-parchment hover:bg-[#EAE0D2] text-ink/80 font-medium border border-goldMuted/35">
-          আরেকটু ভাববো
-        </button>
-      </div>
-      <div id="response-box" class="hidden mt-7 p-5 rounded-2xl border">
-        <p id="response-text" class="font-serif-bn text-base sm:text-lg"></p>
-      </div>
-    </section>
-
-    <!-- Share & Export Section -->
-    <section class="mt-8 rounded-3xl p-5 sm:p-6 bg-white/85 border border-goldMuted/30 text-center reveal">
-      <p class="text-sm font-medium text-ink mb-3">মোবাইলে পাঠাতে বা অন্যকে শেয়ার করতে</p>
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
-        <button id="native-share-btn" type="button" class="px-4 py-2.5 rounded-full bg-ink text-cream text-sm font-medium hover:opacity-90">
-          শেয়ার মেনু
-        </button>
-        <a id="wa-share-link" href="#" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-[#25D366] text-white text-sm font-medium hover:opacity-90">
-          WhatsApp
-        </a>
-        <button id="copy-link-btn" type="button" class="px-4 py-2.5 rounded-full bg-parchment text-ink text-sm font-medium border border-goldMuted/35 hover:bg-[#EAE0D2]">
-          লিংক কপি
-        </button>
-        <button id="download-html-btn" type="button" class="px-4 py-2.5 rounded-full bg-sageLight text-ink text-sm font-medium border border-sage/30 hover:opacity-90">
-          HTML এক্সপোর্ট
-        </button>
-      </div>
-      <p id="share-status" class="mt-2.5 text-xs text-sage min-h-[18px]"></p>
-    </section>
-  </main>
-
-  <!-- Edit Button -->
-  <button id="edit-toggle" type="button" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-ink/90 text-cream text-xs sm:text-sm shadow-lg">
-    এডিট করো
-  </button>
-
-  <!-- Edit Modal -->
-  <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-xs p-4">
-    <div class="bg-cream rounded-3xl max-w-md w-full p-6 border border-goldMuted/35 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h4 class="font-serif-bn text-lg font-semibold text-ink">চিঠি কাস্টমাইজ করো</h4>
-        <button id="edit-close" type="button" class="text-ink/60 hover:text-ink text-xl">&times;</button>
-      </div>
-
-      <div>
-        <label class="block text-xs text-ink/70 mb-1">সম্বোধন / ডাকনাম</label>
-        <input id="input-nickname" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-goldMuted/30 text-sm" />
-      </div>
-      <div>
-        <label class="block text-xs text-ink/70 mb-1">পার্কের নাম</label>
-        <input id="input-location" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-goldMuted/30 text-sm" />
-      </div>
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs text-ink/70 mb-1">সময়</label>
-          <input id="input-time" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-goldMuted/30 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs text-ink/70 mb-1">তারিখ</label>
-          <input id="input-date" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-goldMuted/30 text-sm" />
-        </div>
-      </div>
-      <div>
-        <label class="block text-xs text-ink/70 mb-1">২ডি পুতুলের ছবি (আপলোড)</label>
-        <input id="input-photo" type="file" accept="image/*" class="w-full text-xs text-ink/75" />
-      </div>
-
-      <div class="flex justify-end gap-2 pt-2">
-        <button id="edit-save" type="button" class="px-5 py-2.5 rounded-full bg-roseDeep text-cream text-sm font-medium">
-          সেভ করো
-        </button>
-      </div>
-    </div>
+    <button class="btn" id="openBtn">চিঠিটি খুলে দ্যাখো</button>
   </div>
 
-  <script>
-    const STORAGE_KEY = 'apology_card_v1';
-    const defaults = {
-      nickname: 'প্রিয়তমা',
-      location: 'রমনা পার্ক',
-      time: 'সকাল ৮:০০ টা',
-      date: 'আগামীকাল',
-      photoDataUrl: ''
-    };
+  <!-- চিঠির মূল অংশ -->
+  <div id="letter-section" class="letter">
+    <h1>প্রিয়তমা,</h1>
+    <p>
+      আমি জানি, আমার কথায় বা আচরণে তুমি কষ্ট পেয়েছ। মন থেকে সত্যিই বলছি, তোমাকে কষ্ট দেওয়ার কোনো ইচ্ছা আমার কখনোই ছিল না। তোমার মুখের হাসিটা আমার কাছে পৃথিবীর সবচেয়ে সুন্দর জিনিস, আর সেই হাসিটা ম্লান হলে আমারও ভীষণ খারাপ লাগে।
+    </p>
+    <p>
+      আমার ভুলের জন্য আমি মন থেকে ক্ষমা চাইছি। আমাকে আর একটাবারের মতো ক্ষমা করে দেবে?
+    </p>
+    <p style="margin-top: 20px; text-align: right; font-weight: 600;">
+      — তোমার ভালোবাসার মানুষটি
+    </p>
+    <button class="btn" id="closeBtn" style="margin-top: 20px;">বন্ধ করো</button>
+  </div>
+</div>
 
-    function loadState() {
-      try {
-        return { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') };
-      } catch {
-        return { ...defaults };
-      }
-    }
+<script>
+  const openBtn = document.getElementById('openBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  const envelopeSection = document.getElementById('envelope-section');
+  const letterSection = document.getElementById('letter-section');
 
-    let state = loadState();
+  openBtn.addEventListener('click', function() {
+    envelopeSection.style.display = 'none';
+    letterSection.style.display = 'block';
+  });
 
-    function applyState() {
-      document.getElementById('env-salutation').textContent = `আমার ${state.nickname}র জন্য...`;
-      document.getElementById('letter-nickname').textContent = state.nickname;
-      document.getElementById('detail-location').textContent = state.location;
-      document.getElementById('detail-time').textContent = state.time;
-      document.getElementById('detail-date').textContent = state.date;
+  closeBtn.addEventListener('click', function() {
+    letterSection.style.display = 'none';
+    envelopeSection.style.display = 'block';
+  });
+</script>
 
-      const img = document.getElementById('couple-doll-img');
-      const fallback = document.getElementById('couple-doll-fallback');
-      img.onerror = () => {
-        if (!state.photoDataUrl) {
-          img.classList.add('hidden');
-          fallback.classList.remove('hidden');
-        }
-      };
-      if (state.photoDataUrl) {
-        img.src = state.photoDataUrl;
-        img.classList.remove('hidden');
-        fallback.classList.add('hidden');
-      } else {
-        img.src = 'couple-doll.jpg';
-      }
-
-      const shareText = `আমার ${state.nickname}র জন্য একটি ছোট্ট চিঠি ও সকালের আমন্ত্রণ (${state.location}, ${state.time}): ${location.href}`;
-      document.getElementById('wa-share-link').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-    }
-
-    // Petals
-    const petalsContainer = document.getElementById('petals-container');
-    for (let i = 0; i < 12; i++) {
-      const p = document.createElement('div');
-      p.className = 'petal';
-      p.textContent = i % 2 === 0 ? '🌸' : '🍃';
-      p.style.left = Math.random() * 100 + 'vw';
-      p.style.animationDuration = (8 + Math.random() * 8) + 's';
-      p.style.animationDelay = (Math.random() * 6) + 's';
-      p.style.fontSize = (14 + Math.random() * 10) + 'px';
-      petalsContainer.appendChild(p);
-    }
-
-    // Open Envelope
-    const envelope = document.getElementById('envelope');
-    const openBtn = document.getElementById('open-btn');
-    const envScreen = document.getElementById('envelope-screen');
-    const mainCard = document.getElementById('main-card');
-
-    function openCard() {
-      envelope.classList.add('opened');
-      setTimeout(() => {
-        envScreen.classList.add('hidden-screen');
-        mainCard.classList.remove('hidden');
-        requestAnimationFrame(() => mainCard.classList.add('shown'));
-        observeReveals();
-      }, 950);
-    }
-
-    openBtn.addEventListener('click', openCard);
-    document.getElementById('wax-seal').addEventListener('click', openCard);
-
-    // Reveal on scroll
-    function observeReveals() {
-      const els = document.querySelectorAll('.reveal');
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) e.target.classList.add('visible');
-        });
-      }, { threshold: 0.12 });
-      els.forEach(el => io.observe(el));
-    }
-
-    // RSVP + Confetti
-    const respBox = document.getElementById('response-box');
-    const respText = document.getElementById('response-text');
-
-    function burstConfetti() {
-      const icons = ['❤️', '🌸', '✨', '💕'];
- 
+</body>
+</html>
